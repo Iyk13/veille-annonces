@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-25 13:30",
+ "updated": "2026-12-26 09:59",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
   "bonnet": "24/12 19h30",
-  "garages": "25/12 7h30"
+  "garages": "26/12 7h30"
  },
  "jouets": [
   {
@@ -1183,6 +1183,26 @@
  ],
  "garages": [
   {
+   "d": "26/12",
+   "w": "Aix Pont de l'Arc",
+   "t": "Box fermé sous-sol 3 x 5 m (agent commercial, dispo à vérifier)",
+   "surf": "13 m²",
+   "p": 32000,
+   "u": "https://www.french-property.com/sale-property/3772-Aahkuj4x3w82jibc",
+   "lot": 0,
+   "down": false
+  },
+  {
+   "d": "25/12",
+   "w": "Venelles av. Maurice Plantier",
+   "t": "Place intérieure, particulier (13 000 → 11 000)",
+   "surf": "",
+   "p": 11000,
+   "u": "https://www.zimo.fr/annonce/parking/01a2243a-5945-7563-a952-7f7bd847799c",
+   "lot": 0,
+   "down": true
+  },
+  {
    "d": "24/12",
    "w": "Aix Encagnane",
    "t": "Garage, pro (possible doublon 33 000 €)",
@@ -1389,16 +1409,6 @@
    "surf": "",
    "p": 13000.0,
    "u": "https://www.zimo.fr/annonce/parking-box-venelles/01a1a454-792d-7d0a-824f-a267337173f8",
-   "lot": 0,
-   "down": false
-  },
-  {
-   "d": "21/12",
-   "w": "Venelles",
-   "t": "Place intérieure, particulier",
-   "surf": "",
-   "p": 13000.0,
-   "u": "https://www.zimo.fr/annonce/parking/01a2243a-5945-7563-a952-7f7bd847799c",
    "lot": 0,
    "down": false
   },
