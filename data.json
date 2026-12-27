@@ -1,14 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-27 08:01",
+ "updated": "2026-12-27 20:41",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
-  "bonnet": "26/12 19h30",
-  "garages": "27/12 7h30",
-  "chevelle": "26/12 19h10"
+  "bonnet": "27/12 19h30",
+  "garages": "27/12 20h",
+  "chevelle": "27/12 19h10"
  },
  "jouets": [
+  {
+   "d": "27/12",
+   "t": "Catalogue Chevelle 1970 (dans un LOT de brochures Chevrolet 1961-1973), USA, port 52,88 € + import 5,99 €",
+   "p": 56,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/126522114500",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
   {
    "d": "26/12",
    "t": "Catalogue Chevelle 1970 « OE Quality » (États-Unis, port 47,20 €, import 5,99 €) À VÉRIFIER : peut-être une réimpression",
