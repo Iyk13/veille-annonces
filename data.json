@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-28 08:01",
+ "updated": "2026-12-28 20:40",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
-  "bonnet": "27/12 19h30",
-  "garages": "28/12 7h30",
-  "chevelle": "27/12 19h10"
+  "bonnet": "28/12 19h30",
+  "garages": "28/12 20h",
+  "chevelle": "28/12 19h10"
  },
  "jouets": [
   {
@@ -1355,6 +1355,16 @@
  ],
  "garages": [
   {
+   "d": "28/12",
+   "w": "Aix-en-Provence 13080",
+   "t": "Box fermé sécurisé, résidence proche centre, particulier (baisse 29 500 → 28 500 €)",
+   "surf": "18 m²",
+   "p": 28500,
+   "u": "https://www.zimo.fr/annonce/grand-parking-box-ferme-et-securise-18m2/01a18448-1b7e-7f10-b0f9-7bda94f9ea98",
+   "lot": 0,
+   "down": true
+  },
+  {
    "d": "26/12",
    "w": "Aix Pont de l'Arc",
    "t": "Box fermé sous-sol 3 x 5 m (agent commercial, dispo à vérifier)",
@@ -2381,16 +2391,6 @@
    "surf": "",
    "p": 29500.0,
    "u": "https://www.zimo.fr/annonce/garage-a-vendre-urgent/01a23c5e-f55a-7cce-8011-1972af5073d8",
-   "lot": 0,
-   "down": false
-  },
-  {
-   "d": "20/12",
-   "w": "Aix",
-   "t": "Box fermé sécurisé",
-   "surf": "18 m²",
-   "p": 29500.0,
-   "u": "https://www.zimo.fr/annonce/grand-parking-box-ferme-et-securise-18m2/01a18448-1b7e-7f10-b0f9-7bda94f9ea98",
    "lot": 0,
    "down": false
   },
