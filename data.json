@@ -1,14 +1,41 @@
 {
  "version": 1,
- "updated": "2026-12-29 08:01",
+ "updated": "2026-12-29 20:41",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
-  "bonnet": "28/12 19h30",
-  "garages": "29/12 7h30",
-  "chevelle": "28/12 19h10"
+  "bonnet": "29/12 19h30",
+  "garages": "29/12 20h",
+  "chevelle": "29/12 19h10"
  },
  "jouets": [
+  {
+   "d": "29/12",
+   "t": "Pub 4 Chevelle SS 396 « Our tough one », double page, Canada, À VÉRIFIER (15 $ CA, port à demander)",
+   "p": 9.75,
+   "w": "Kijiji",
+   "u": "https://www.kijiji.ca/v-art-collectibles/north-bay/1970-chevelle-ss396-large-2-page-original-ad/1625950937",
+   "star": true,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "29/12",
+   "t": "Pub 4 Chevelle SS 396 « Our tough one », USA, À VÉRIFIER (9,99 $, port et disponibilité inconnus)",
+   "p": 9.32,
+   "w": "The Jumping Frog",
+   "u": "https://www.thejumpingfrog.com/products/category/4035/~/product_author_desc?page=33",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "29/12",
+   "t": "Pub 3 Chevelle SS 396 et Caprice, USA, À VÉRIFIER (16,95 $, port inconnu)",
+   "p": 15.82,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/195008385041",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
   {
    "d": "27/12",
    "t": "Catalogue Chevelle 1970 (dans un LOT de brochures Chevrolet 1961-1973), USA, port 52,88 € + import 5,99 €",
