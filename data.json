@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-28 20:40",
+ "updated": "2026-12-29 08:01",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
   "bonnet": "28/12 19h30",
-  "garages": "28/12 20h",
+  "garages": "29/12 7h30",
   "chevelle": "28/12 19h10"
  },
  "jouets": [
@@ -1354,6 +1354,16 @@
   }
  ],
  "garages": [
+  {
+   "d": "29/12",
+   "w": "Meyreuil, résidence sécurisée",
+   "t": "garage (4 Chemins Immobilier), dispo à vérifier",
+   "surf": "",
+   "p": 17500,
+   "u": "https://www.4cheminsimmobilier.com/97359-a-vendre-garage-dans-residence-securisee-meyreuil-17500-euros.html",
+   "lot": 0,
+   "down": false
+  },
   {
    "d": "28/12",
    "w": "Aix-en-Provence 13080",
