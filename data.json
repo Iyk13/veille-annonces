@@ -1,21 +1,57 @@
 {
  "version": 1,
- "updated": "2026-12-30 08:01",
+ "updated": "2026-12-30 20:41",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
-  "bonnet": "29/12 19h30",
-  "garages": "30/12 7h30",
-  "chevelle": "29/12 19h10"
+  "bonnet": "30/12 19h30",
+  "garages": "30/12 20h",
+  "chevelle": "30/12 19h10"
  },
  "jouets": [
   {
-   "d": "29/12",
-   "t": "Pub 4 Chevelle SS 396 « Our tough one », double page, Canada, À VÉRIFIER (15 $ CA, port à demander)",
+   "d": "30/12",
+   "t": "Pub 4 Chevelle SS 396 « Our tough one », double page, Canada, photo vérifiée (15 $ CA, port à demander)",
    "p": 9.75,
    "w": "Kijiji",
    "u": "https://www.kijiji.ca/v-art-collectibles/north-bay/1970-chevelle-ss396-large-2-page-original-ad/1625950937",
    "star": true,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "30/12",
+   "t": "Pub 3 Chevelle SS 396 « Our big one / Our tough one », page seule, États-Unis, + 26,46 € de port + 6,00 € d'import",
+   "p": 14.62,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/195008385041",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "30/12",
+   "t": "Catalogue Chevelle 1970, 16 pages, États-Unis, + 21,80 € de port + 5,28 € d'import",
+   "p": 20.8,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/198900160010",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "30/12",
+   "t": "Pub 3 Chevelle SS 396, encart de 4 pages avec Monte Carlo, États-Unis, + 22,76 € de port + 6,00 € d'import",
+   "p": 22.59,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/386669625700",
+   "star": false,
+   "c": "Chevelle 1970"
+  },
+  {
+   "d": "30/12",
+   "t": "Pub 4 Chevelle SS 396 « Our tough one », lot de 6 pages avec Caprice et Monte Carlo, États-Unis, + 23,04 € de port + 6,00 € d'import",
+   "p": 28.23,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/386617931134",
+   "star": false,
    "c": "Chevelle 1970"
   },
   {
@@ -24,15 +60,6 @@
    "p": 9.32,
    "w": "The Jumping Frog",
    "u": "https://www.thejumpingfrog.com/products/category/4035/~/product_author_desc?page=33",
-   "star": false,
-   "c": "Chevelle 1970"
-  },
-  {
-   "d": "29/12",
-   "t": "Pub 3 Chevelle SS 396 et Caprice, USA, À VÉRIFIER (16,95 $, port inconnu)",
-   "p": 15.82,
-   "w": "eBay",
-   "u": "https://www.ebay.fr/itm/195008385041",
    "star": false,
    "c": "Chevelle 1970"
   },
