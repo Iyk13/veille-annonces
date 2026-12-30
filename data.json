@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-29 20:41",
+ "updated": "2026-12-30 08:01",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
   "bonnet": "29/12 19h30",
-  "garages": "29/12 20h",
+  "garages": "30/12 7h30",
   "chevelle": "29/12 19h10"
  },
  "jouets": [
@@ -1381,6 +1381,16 @@
   }
  ],
  "garages": [
+  {
+   "d": "30/12",
+   "w": "Septèmes-les-Vallons, proche Gavotte (rés. l'Oliveraie)",
+   "t": "garage fermé, particulier (possible doublon de 01a219f6)",
+   "surf": "11 m²",
+   "p": 17000,
+   "u": "https://www.zimo.fr/annonce/garage-septemes-proche-gavotte/01a2b022-e88a-7439-a057-ac3b0636cd75",
+   "lot": 0,
+   "down": false
+  },
   {
    "d": "29/12",
    "w": "Meyreuil, résidence sécurisée",
