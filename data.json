@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updated": "2026-12-30 20:41",
+ "updated": "2026-12-31 08:01",
  "passages": {
   "jouets": "24/12 6h50",
   "pins": "24/12 18h",
   "bonnet": "30/12 19h30",
-  "garages": "30/12 20h",
+  "garages": "31/12 7h30",
   "chevelle": "30/12 19h10"
  },
  "jouets": [
@@ -1408,6 +1408,16 @@
   }
  ],
  "garages": [
+  {
+   "d": "31/12",
+   "w": "Aix sud, quartier La Beauvalle",
+   "t": "place de parking extérieure, particulier (leboncoin), peut-être la même que Espace Beauvalle 15 000 €",
+   "surf": "",
+   "p": 12000,
+   "u": "https://www.zimo.fr/annonce/parking-aix-sud-quartier-la-beauvalle/01a2c75c-f443-7f0e-9fad-f31f7270d6dd",
+   "lot": 0,
+   "down": false
+  },
   {
    "d": "30/12",
    "w": "Septèmes-les-Vallons, proche Gavotte (rés. l'Oliveraie)",
