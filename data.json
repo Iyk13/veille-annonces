@@ -1,14 +1,23 @@
 {
  "version": 1,
- "updated": "2026-12-31 08:01",
+ "updated": "2026-12-31 20:41",
  "passages": {
   "jouets": "24/12 6h50",
-  "pins": "24/12 18h",
-  "bonnet": "30/12 19h30",
-  "garages": "31/12 7h30",
-  "chevelle": "30/12 19h10"
+  "pins": "31/12 18h",
+  "bonnet": "31/12 19h30",
+  "garages": "31/12 20h",
+  "chevelle": "31/12 19h10"
  },
  "jouets": [
+  {
+   "d": "31/12",
+   "t": "Pub 3 Chevelle SS 396 « Our big one / Our tough one », 2 pages, États-Unis, + 22,75 € de port + 6,00 € d'import, offre possible",
+   "p": 9.91,
+   "w": "eBay",
+   "u": "https://www.ebay.fr/itm/336971017507",
+   "star": true,
+   "c": "Chevelle 1970"
+  },
   {
    "d": "30/12",
    "t": "Pub 4 Chevelle SS 396 « Our tough one », double page, Canada, photo vérifiée (15 $ CA, port à demander)",
@@ -1091,6 +1100,15 @@
   }
  ],
  "pins": [
+  {
+   "d": "31/12",
+   "ref": "708",
+   "lieu": "Angers",
+   "t": "pin's pins MC DONALDS ANGERS mc do",
+   "p": 4.17,
+   "u": "https://www.ebay.fr/itm/128278870151",
+   "corr": "sûre (château + pont + « Angers », tout doré, même dessin que la fiche ; même titre que l'annonce du 18/12, sans doute remise en vente)"
+  },
   {
    "d": "14/12",
    "ref": "801",
