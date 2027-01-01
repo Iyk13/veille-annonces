@@ -2,7 +2,7 @@
 """Ajoute les nouvelles annonces d'une veille à data.json (lu par l'appli Veille Fred).
 
 Usage : python3 ajout.py <veille> <fichier.json> "<passage>"
-  <veille>     : jouets | pins | bonnet | garages | chevelle
+  <veille>     : jouets | pins | bonnet | garages | chevelle | ratatouille
   <fichier.json> : liste JSON des nouvelles annonces (champs ci-dessous)
   <passage>    : ex. "25/12 19h50"
 
@@ -12,12 +12,13 @@ Champs par veille (d = date "JJ/MM", p = prix en euros, nombre ou null, u = lien
   bonnet  : d, t, p, w (ville ou site), u, corr ("sûre" ou "à vérifier")
   garages : d, w (commune/quartier), t (type + détails ; « LOT ... » pour un lot), surf, p (prix total), u, lot (nombre d'unités si lot, sinon 0), down (true si baisse de prix)
   chevelle : d, t ("Catalogue ..." ou "Pub N ..." + pays et port), p, w ("eBay", "Vinted" ou ville Leboncoin), u, star (true si meilleure offre)
-             -> rangées dans la liste « jouets » avec la catégorie "Chevelle 1970" (l'appli n'a pas d'onglet à part)
+             -> rangées dans la liste « jouets » avec la catégorie "Chevelle 1970" (onglet à part dans l'appli HTML)
+  ratatouille : d, t (édition, état, port), p, w ("eBay", "Vinted" ou ville Leboncoin), u, corr ("sûre" ou "à vérifier"), star (true si sous le prix repère)
 Une annonce dont le lien existe déjà est remplacée (baisse de prix) et remontée en tête.
 """
 import json, sys, datetime, zoneinfo
 veille, fichier, passage = sys.argv[1], sys.argv[2], sys.argv[3]
-assert veille in ('jouets', 'pins', 'bonnet', 'garages', 'chevelle'), veille
+assert veille in ('jouets', 'pins', 'bonnet', 'garages', 'chevelle', 'ratatouille'), veille
 data = json.load(open('data.json'))
 new = json.load(open(fichier))
 assert isinstance(new, list)
