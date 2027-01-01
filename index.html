@@ -67,7 +67,7 @@ nav .n{background:var(--red);color:#fff;font-size:12px;font-weight:800;border-ra
     <h1 id="tt"></h1>
     <h2 id="feat"></h2>
     <p id="sub"></p>
-    <div class="btns"><a class="btn w" id="go" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="#000"/></svg>Voir l'annonce</a><button class="btn g f" id="hfav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>Favori</button><a class="btn g" href="#direct">Chercher en direct</a></div>
+    <div class="btns"><a class="btn w" id="go" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="#000"/></svg>Voir l'annonce</a><button class="btn g f" id="hfav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>Favori</button><button class="btn g" id="hdel">✕ Pas intéressé</button><a class="btn g" href="#direct">Chercher en direct</a></div>
   </div>
 </section>
 
@@ -91,6 +91,11 @@ main{display:grid;gap:clamp(28px,4vw,44px);padding-bottom:40px;margin-top:-30px;
 .card.vu{opacity:.62}.card.vu:hover{opacity:1}
 .fav{position:absolute;top:6px;right:6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;cursor:pointer;display:grid;place-items:center}
 .fav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+.del{position:absolute;top:52px;right:6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.85}
+.del:hover{background:var(--red);opacity:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#27272a;color:#fff;border-radius:8px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 30px #000a;font-size:15px}
+.toast button{background:#fff;color:#000;border:0;border-radius:6px;min-height:36px;padding:0 14px;font-weight:800;cursor:pointer}
+#restore{background:none;border:0;color:#a1a1aa;text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
 .fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
 .card .cat{padding-right:40px}
 .btn.f[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
@@ -121,7 +126,7 @@ main{display:grid;gap:clamp(28px,4vw,44px);padding-bottom:40px;margin-top:-30px;
 footer{color:#71717a;font-size:14px;padding-block:20px 48px;border-top:1px solid #ffffff14}
 </style>
 <main id="main"></main>
-<footer class="pad">Les veilles passent à 7h45 et 20h30, l'appli se met à jour vers 8h15 et 21h00. Touche une affiche pour ouvrir l'annonce sur le site. <span id="maj"></span></footer>
+<footer class="pad">Les veilles passent à 7h45 et 20h30, l'appli se met à jour vers 8h15 et 21h00. Touche une affiche pour ouvrir l'annonce sur le site. <span id="maj"></span> <button id="restore" hidden></button></footer>
 
 <script>
 {
@@ -152,7 +157,7 @@ const TABS=[
 const S={get(k,d){try{const v=localStorage.getItem('vfh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vfh_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
-let favs=S.get('favs',{}),opened=new Set(S.get('opened',[]));
+let hidden=new Set(S.get('hidden',[])),favs=S.get('favs',{}),opened=new Set(S.get('opened',[]));
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 let data=S.get('data',null),cur=S.get('tab','jouets'),seen=S.get('seen',null),sort='d';
 if(cur!=='favs'&&!TABS.some(t=>t.k===cur))cur='jouets';
@@ -172,7 +177,7 @@ function tags(x){const a=[];
   return a.join('')}
 function where(x){return [x.ref?'N° '+x.ref+(x.lieu?' · '+x.lieu:''):'',x.w,x.surf,x.d?'vue le '+x.d:''].filter(Boolean).join(' · ')}
 function card(t,x){const c=t.cat?t.cat(x):t.title,f=!!favs[x.u];
-  return '<div class="card'+(opened.has(x.u)?' vu':'')+(x.img?' has':'')+'" style="'+bg(t,x)+'"><a class="hit" href="'+esc(x.u)+'" target="_blank" rel="noopener" data-open="'+esc(x.u)+'" aria-label="'+esc(x.t)+'" title="'+esc(x.t+(x.corr?' — '+x.corr:''))+'"></a><button class="fav" data-fav="'+esc(x.u)+'" data-k="'+t.k+'" aria-pressed="'+f+'" aria-label="'+(f?'Retirer des favoris':'Ajouter aux favoris')+'">'+HEART+'</button>'+(x.img?'<img class="ph" src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()"><span class="shade"></span>':'')+'<span class="cat">'+esc(t.k==='pins'&&x.ref?'N° '+x.ref:c)+'</span><span class="mono">'+esc(String(c).trim()[0]||'')+'</span><span class="tags">'+tags(x)+'</span><span class="t">'+esc(x.t)+'</span><span class="p">'+price(x.p)+'</span><span class="w">'+esc(where(x))+'</span></div>'}
+  return '<div class="card'+(opened.has(x.u)?' vu':'')+(x.img?' has':'')+'" style="'+bg(t,x)+'"><a class="hit" href="'+esc(x.u)+'" target="_blank" rel="noopener" data-open="'+esc(x.u)+'" aria-label="'+esc(x.t)+'" title="'+esc(x.t+(x.corr?' — '+x.corr:''))+'"></a><button class="fav" data-fav="'+esc(x.u)+'" data-k="'+t.k+'" aria-pressed="'+f+'" aria-label="'+(f?'Retirer des favoris':'Ajouter aux favoris')+'">'+HEART+'</button><button class="del" data-del="'+esc(x.u)+'" aria-label="Supprimer cette annonce" title="Pas intéressé">✕</button>'+(x.img?'<img class="ph" src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()"><span class="shade"></span>':'')+'<span class="cat">'+esc(t.k==='pins'&&x.ref?'N° '+x.ref:c)+'</span><span class="mono">'+esc(String(c).trim()[0]||'')+'</span><span class="tags">'+tags(x)+'</span><span class="t">'+esc(x.t)+'</span><span class="p">'+price(x.p)+'</span><span class="w">'+esc(where(x))+'</span></div>'}
 function topCard(t,x,i){return '<div class="card'+(opened.has(x.u)?' vu':'')+'"><a class="hit" href="'+esc(x.u)+'" target="_blank" rel="noopener" data-open="'+esc(x.u)+'" aria-label="'+esc(x.t)+'"></a><span class="num">'+(i+1)+'</span><span class="inner" style="'+bg(t,x)+'">'+(x.img?'<img class="ph" src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="shade" style="position:absolute;inset:0;background:linear-gradient(#0000 40%,#000d)"></span>':'')+'<span class="t">'+esc(x.t)+'</span><span class="p">'+price(x.p)+'</span><span class="w">'+esc([opened.has(x.u)?'Déjà vue':'',x.w||x.lieu||''].filter(Boolean).join(' · '))+'</span></span></div>'}
 function row(title,small,inner,cls){return '<section class="row'+(cls?' '+cls:'')+'"><h3 class="pad">'+esc(title)+(small?'<small>'+esc(small)+'</small>':'')+'</h3><div class="rail"><button class="arr l" aria-label="Précédent">‹</button><div class="track" tabindex="0">'+inner+'</div><button class="arr r" aria-label="Suivant">›</button></div></section>'}
 const byDate=a=>a.map((x,i)=>[x,i]).sort((p,q)=>(dkey(q[0].d)-dkey(p[0].d))||(p[1]-q[1])).map(p=>p[0]);
@@ -180,8 +185,9 @@ function markNew(){const all=TABS.flatMap(t=>t.src(data).map(x=>x.u));
   if(seen===null){seen=all;S.set('seen',seen);return}
   const s=new Set(seen);all.forEach(u=>{if(!s.has(u))newSet.add(u)});seen=[...new Set([...seen,...all])];S.set('seen',seen)}
 const FAVTAB={k:'favs',name:'♥ Mes favoris',title:'Mes favoris',word:'♥',hue:350,sub:'Les annonces que tu as mises de côté.',src:()=>Object.values(favs).map(f=>f.x),cat:null,live:[]};
+const vis=a=>a.filter(x=>!hidden.has(x.u));
 const tabOf=k=>k==='favs'?FAVTAB:TABS.find(x=>x.k===k);
-function tabs(){$('tabs').innerHTML=[...TABS,FAVTAB].map(t=>{const n=t.k==='favs'?Object.keys(favs).length:t.src(data).filter(x=>newSet.has(x.u)).length;
+function tabs(){$('tabs').innerHTML=[...TABS,FAVTAB].map(t=>{const n=t.k==='favs'?Object.keys(favs).length:vis(t.src(data)).filter(x=>newSet.has(x.u)).length;
   return '<button role="tab" data-t="'+t.k+'" aria-selected="'+(t.k===cur)+'">'+esc(t.name)+(n?'<span class="n">'+n+'</span>':'')+'</button>'}).join('')}
 function hero(t,items){
   const f=items.find(x=>newSet.has(x.u)&&x.star)||items.find(x=>newSet.has(x.u))||items.find(x=>x.star)||items[0];
@@ -191,14 +197,14 @@ function hero(t,items){
   $('tt').textContent=t.title;
   const pass=(data.passages||{})[t.k];
   $('kick').innerHTML='<b>'+items.length+' ANNONCE'+(items.length>1?'S':'')+'</b><span>'+(pass?'DERNIER PASSAGE '+esc(pass):'VEILLE 7H45 · 20H30')+'</span>';
-  if(f){$('feat').textContent=(f.star?'⭐ ':'')+f.t+' — '+price(f.p);$('sub').textContent=[where(f),f.corr].filter(Boolean).join(' · ');$('go').href=f.u;$('go').dataset.open=f.u;$('go').style.display='';const hf=$('hfav');hf.style.display='';hf.dataset.fav=f.u;hf.dataset.k=t.k;hf.setAttribute('aria-pressed',!!favs[f.u]);hf.lastChild.textContent=favs[f.u]?'Dans mes favoris':'Favori'}
-  else{$('feat').textContent="Rien de retenu pour l'instant";$('sub').textContent=t.sub+' Les premières annonces arriveront après le prochain passage.';$('go').style.display='none';$('hfav').style.display='none'}
+  if(f){$('feat').textContent=(f.star?'⭐ ':'')+f.t+' — '+price(f.p);$('sub').textContent=[where(f),f.corr].filter(Boolean).join(' · ');$('go').href=f.u;$('go').dataset.open=f.u;$('go').style.display='';const hf=$('hfav');hf.style.display='';hf.dataset.fav=f.u;hf.dataset.k=t.k;hf.setAttribute('aria-pressed',!!favs[f.u]);hf.lastChild.textContent=favs[f.u]?'Dans mes favoris':'Favori';const hd=$('hdel');hd.style.display=t.k==='favs'?'none':'';hd.dataset.del=f.u}
+  else{$('feat').textContent="Rien de retenu pour l'instant";$('sub').textContent=t.sub+' Les premières annonces arriveront après le prochain passage.';$('go').style.display='none';$('hfav').style.display='none';$('hdel').style.display='none'}
 }
 function view(){
-  const t=tabOf(cur),items=byDate(t.src(data));
+  const t=tabOf(cur),items=byDate(t.k==='favs'?t.src(data):vis(t.src(data)));
   hero(t,items);
   const q=$('q').value.trim().toLowerCase();let h='';
-  if(q){const res=TABS.flatMap(tb=>tb.src(data).filter(x=>[x.t,x.w,x.lieu,x.ref,x.c,x.corr].join(' ').toLowerCase().includes(q)).map(x=>card(tb,x)));
+  if(q){const res=TABS.flatMap(tb=>vis(tb.src(data)).filter(x=>[x.t,x.w,x.lieu,x.ref,x.c,x.corr].join(' ').toLowerCase().includes(q)).map(x=>card(tb,x)));
     $('main').innerHTML='<section class="row pad"><h3>Résultats pour « '+esc(q)+' »<small>'+res.length+' dans toutes les recherches</small></h3>'+(res.length?'<div class="grid">'+res.join('')+'</div>':'<p class="empty">Aucune annonce ne correspond.</p>')+'</section>';return}
   if(t.k==='favs'){const l=Object.values(favs).sort((a,b)=>b.at-a.at);
     $('main').innerHTML='<section class="row pad"><h3>Mes favoris<small>'+l.length+'</small></h3>'+(l.length?'<div class="grid">'+l.map(f=>card(tabOf(f.k)||FAVTAB,f.x)).join('')+'</div>':'<p class="empty">Touche le cœur sur une affiche pour la garder ici.</p>')+'</section>';return}
@@ -216,13 +222,17 @@ function view(){
   $('main').innerHTML=h;
   const so=$('sort');if(so){so.value=sort;so.onchange=()=>{sort=so.value;view();const g=document.querySelector('.bar');if(g)g.scrollIntoView({block:'start'})}}
 }
-function render(){tabs();view()}
+let tt;function toast(u){document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.innerHTML='<span>Annonce supprimée</span><button>Annuler</button>';d.querySelector('button').onclick=()=>{hidden.delete(u);S.set('hidden',[...hidden]);d.remove();const y=scrollY;render();scrollTo({top:y})};document.body.appendChild(d);tt=setTimeout(()=>d.remove(),6000)}
+function render(){tabs();view();const r=$('restore');r.hidden=!hidden.size;r.textContent='Réafficher les '+hidden.size+' annonce'+(hidden.size>1?'s':'')+' supprimée'+(hidden.size>1?'s':'')}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cur=b.dataset.t;S.set('tab',cur);render();scrollTo({top:0})});
 document.addEventListener('click',e=>{
   const fb=e.target.closest('[data-fav]');
   if(fb){e.preventDefault();const u=fb.dataset.fav;
     if(favs[u])delete favs[u];else{const t=tabOf(fb.dataset.k);const x=(t&&t.src(data).find(y=>y.u===u))||Object.values(favs).find(f=>f.x.u===u)?.x;if(x)favs[u]={k:fb.dataset.k,x,at:Date.now()}}
     S.set('favs',favs);const y=scrollY;render();scrollTo({top:y});return}
+  const db=e.target.closest('[data-del]');
+  if(db){e.preventDefault();const u=db.dataset.del;hidden.add(u);S.set('hidden',[...hidden]);const y=scrollY;render();scrollTo({top:y});toast(u);return}
+  if(e.target.id==='restore'){hidden.clear();S.set('hidden',[]);render();return}
   const o=e.target.closest('[data-open]');
   if(o&&!opened.has(o.dataset.open)){opened.add(o.dataset.open);S.set('opened',[...opened]);setTimeout(()=>{const y=scrollY;view();scrollTo({top:y})},300)}
 });
