@@ -208,8 +208,6 @@ function view(){
   if(fv.length)h+=row('♥ Mes favoris','',fv.map(x=>card(t,x)).join(''));
   const st=items.filter(x=>x.star);if(st.length)h+=row('⭐ Prioritaires','',st.map(x=>card(t,x)).join(''));
   if(items.length)h+=row('Ajoutées récemment','',items.slice(0,20).map(x=>card(t,x)).join(''));
-  const cheap=items.filter(x=>x.p!=null).sort((a,b)=>a.p-b.p).slice(0,10);
-  if(cheap.length>=3)h+=row('Top 10 des moins chères','',cheap.map((x,i)=>topCard(t,x,i)).join(''),'top');
   if(t.cat){[...new Set(items.map(t.cat))].forEach(c=>{const l=items.filter(x=>t.cat(x)===c);h+=row(c,l.length+' annonce'+(l.length>1?'s':''),l.map(x=>card(t,x)).join(''))})}
   h+='<div id="direct">'+row('Chercher en direct','les plus récentes sur chaque site',t.live.map(l=>'<a class="live '+l.c+'" href="'+esc(l.u)+'" target="_blank" rel="noopener"><span class="s">'+esc(l.s)+'</span><span>'+esc(l.l)+' ↗</span></a>').join(''))+'</div>';
   if(items.length){const l=[...items];if(sort==='pa')l.sort((a,b)=>(a.p??1e12)-(b.p??1e12));if(sort==='pd')l.sort((a,b)=>(b.p??-1)-(a.p??-1));
