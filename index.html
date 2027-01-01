@@ -232,7 +232,7 @@ $('q').addEventListener('input',view);
 addEventListener('scroll',()=>$('hd').classList.toggle('solid',scrollY>40),{passive:true});
 function start(){markNew();render();const m=/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(data.updated||'');$('maj').textContent=m?'Dernière mise à jour : '+m[3]+'/'+m[2]+' à '+m[4]+'h'+m[5]+'.':''}
 if(data)start();
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const same=data&&data.updated===d.updated;data=d;S.set('data',d);if(!same)start()})
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const same=data&&JSON.stringify(data)===JSON.stringify(d);data=d;S.set('data',d);if(!same)start()})
  .catch(()=>{if(!data)$('main').innerHTML='<p class="pad empty">Impossible de charger les annonces. Réessaie dans un instant.</p>'});
 }
 </script>
