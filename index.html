@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche</title>
+<meta name="claude:search" content="Appli de veille d'annonces d'occasion à la façon d'une plateforme de streaming : fond noir, grande bannière à la une et rangées d'affiches qui défilent, avec un onglet par recherche (jouets vintage, Chevelle 1970, pin's McDonald's, bonnet de Noël, garages, vinyle). Chaque affiche montre le titre, le prix et le lieu et ouvre l'annonce. Raccourcis de recherche en direct sur eBay, Leboncoin et Vinted, recherche et tri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0c;--card:#18181c;--ink:#f5f5f7;--mute:#a1a1aa;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pad{padding-inline:clamp(16px,4vw,56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:clamp(12px,3vw,32px);height:64px;background:linear-gradient(#000d,#0000);transition:background .3s}
+header.solid{background:#0a0a0cf2;backdrop-filter:blur(8px)}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:34px;color:var(--red);letter-spacing:.04em;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav button{flex:none;background:none;border:0;min-height:44px;padding:0 10px;color:#d4d4d8;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;font-weight:800}
+nav .n{background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:9px;padding:0 6px;line-height:18px}
+.find{flex:none;position:relative}
+#q{width:min(220px,34vw);height:40px;border-radius:20px;border:1px solid #ffffff40;background:#000a;padding:0 14px 0 36px;font-size:16px}
+.find svg{position:absolute;left:12px;top:12px;opacity:.7}
+@media(max-width:700px){header{flex-wrap:wrap;height:auto;padding-top:10px;gap:6px 12px}nav{order:3;flex-basis:100%}.logo{font-size:28px}#q{width:46vw}}
+</style>
+<header class="pad" id="hd">
+  <div class="logo">Recherche</div>
+  <nav id="tabs" role="tablist"></nav>
+  <label class="find"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" type="search" placeholder="Titres, villes…" aria-label="Chercher"></label>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;padding-top:120px;padding-bottom:clamp(40px,8vh,90px);overflow:hidden;isolation:isolate}
+.hero .art{position:absolute;inset:0;z-index:-1}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0cf0 0%,#0a0a0c99 45%,#0a0a0c00 75%),linear-gradient(0deg,var(--bg) 0%,#0a0a0c00 40%)}
+.hero .big{position:absolute;right:-2vw;bottom:8%;font-family:"Bebas Neue",sans-serif;font-size:clamp(140px,30vw,420px);line-height:.8;color:#ffffff14;white-space:nowrap;pointer-events:none}
+.hero .in{max-width:640px;display:grid;gap:14px}
+.kick{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:800;letter-spacing:.08em;color:#e4e4e7;flex-wrap:wrap}
+.kick b{background:var(--red);color:#fff;padding:2px 8px;border-radius:3px}
+.hero h1{font-size:clamp(48px,9vw,104px)}
+.hero h2{font-size:clamp(26px,4vw,40px);color:#fff}
+.hero p{margin:0;color:#d4d4d8;font-size:17px;max-width:56ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font-weight:800;font-size:17px;border:0;cursor:pointer}
+.btn.w{background:#fff;color:#000}.btn.g{background:#6d6d7466;color:#fff;backdrop-filter:blur(6px)}
+.btn:hover{filter:brightness(.88)}
+</style>
+<section class="hero pad" id="hero"><div class="art" id="art"><div class="big" id="bigword"></div></div>
+  <div class="in">
+    <div class="kick" id="kick"></div>
+    <h1 id="tt"></h1>
+    <h2 id="feat"></h2>
+    <p id="sub"></p>
+    <div class="btns"><a class="btn w" id="go" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="#000"/></svg>Voir l'annonce</a><button class="btn g f" id="hfav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>Favori</button><a class="btn g" href="#direct">Chercher en direct</a></div>
+  </div>
+</section>
+
+<style>
+main{display:grid;gap:clamp(28px,4vw,44px);padding-bottom:40px;margin-top:-30px;position:relative}
+.row h3{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,22px);letter-spacing:0;margin-bottom:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.row h3 small{font-weight:400;color:var(--mute);font-size:14px}
+.rail{position:relative}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px clamp(16px,4vw,56px) 14px;scroll-padding-inline:clamp(16px,4vw,56px)}
+.track::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:6px;bottom:14px;width:clamp(16px,4vw,52px);border:0;background:#000a;color:#fff;font-size:34px;cursor:pointer;opacity:0;transition:opacity .2s;z-index:2}
+.rail:hover .arr{opacity:1}.arr.l{left:0}.arr.r{right:0}
+@media(hover:none){.arr{display:none}}
+.card{flex:0 0 clamp(170px,19vw,230px);scroll-snap-align:start;aspect-ratio:2/3;border-radius:8px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;transition:transform .2s,box-shadow .2s}
+.card .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0009 0%,#0000 30%,#0000 45%,#000d 85%)}
+.card .t,.card .p,.card .w{position:relative}
+.card.has .mono{display:none}
+.top .inner .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .hit{position:absolute;inset:0;z-index:1;border-radius:8px}
+.card.vu{opacity:.62}.card.vu:hover{opacity:1}
+.fav{position:absolute;top:6px;right:6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;cursor:pointer;display:grid;place-items:center}
+.fav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.card .cat{padding-right:40px}
+.btn.f[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.card:hover,.card:focus-within{transform:scale(1.05);box-shadow:0 12px 30px #000c;z-index:1}
+.card .cat{position:absolute;top:12px;left:12px;right:12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.card .mono{position:absolute;top:34px;right:-8px;font-family:"Bebas Neue",sans-serif;font-size:130px;line-height:.8;color:#ffffff1f}
+.card .t{font-weight:800;font-size:16px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px #0008}
+.card .p{font-family:"Bebas Neue",sans-serif;font-size:36px;line-height:1;margin-top:8px}
+.card .w{font-size:13px;opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tags{position:absolute;top:32px;left:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:3px;background:#000a;color:#fff}
+.tag.r{background:var(--red)}.tag.ok{background:#2f6f4f}.tag.wa{background:#8a6123}.tag.seen{background:#3f3f46;color:#d4d4d8}
+.top .card{flex-basis:clamp(230px,27vw,320px);aspect-ratio:auto;height:clamp(230px,26vw,300px);padding:0 0 0 44%;overflow:visible}
+.top .num{position:absolute;left:0;bottom:-18px;font-family:"Bebas Neue",sans-serif;font-size:clamp(200px,22vw,270px);line-height:1;color:var(--bg);-webkit-text-stroke:3px #71717a}
+.top .inner{position:relative;z-index:0;height:100%;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.top .inner .t{-webkit-line-clamp:3;font-size:15px}
+.live{flex:0 0 clamp(220px,26vw,300px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;font-weight:800;transition:transform .2s}
+.live:hover{transform:scale(1.04)}
+.live .s{font-family:"Bebas Neue",sans-serif;font-size:34px;line-height:1;font-weight:400}
+.live span:last-child{font-size:14px;opacity:.9}
+.live.eb{background:linear-gradient(135deg,#1c2744,#34508f)}.live.lbc{background:linear-gradient(135deg,#3f2417,#8c4a28)}.live.vin{background:linear-gradient(135deg,#123536,#2b7173)}.live.x{background:linear-gradient(135deg,#27272a,#52525b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
+.grid .card{flex:auto}
+.empty{color:var(--mute);padding:10px 0}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.bar h3{margin:0}
+.bar select{min-height:40px;background:#000;border:1px solid #ffffff40;border-radius:6px;padding:0 10px;font-size:16px}
+footer{color:#71717a;font-size:14px;padding-block:20px 48px;border-top:1px solid #ffffff14}
+</style>
+<main id="main"></main>
+<footer class="pad">Les veilles passent à 7h45 et 20h30, l'appli se met à jour vers 8h15 et 21h00. Touche une affiche pour ouvrir l'annonce sur le site. <span id="maj"></span></footer>
+
+<script>
+{
+const EB=q=>'https://www.ebay.fr/sch/i.html?_nkw='+encodeURIComponent(q)+'&_sop=10';
+const LBC=q=>'https://www.leboncoin.fr/recherche?text='+encodeURIComponent(q)+'&sort=time&order=desc';
+const VIN=q=>'https://www.vinted.fr/catalog?search_text='+encodeURIComponent(q)+'&order=newest_first';
+const L=(c,s,l,u)=>({c,s,l,u});
+const TABS=[
+ {k:'jouets',name:'Jouets',title:'Jouets vintage',word:'TOYS',hue:12,sub:'Police Academy, Karate Kid, Kommandos, Rambo, V et Crack Ups.',
+  src:d=>(d.jouets||[]).filter(x=>x.c!=='Chevelle 1970'),cat:x=>x.c,
+  live:[L('eb','eBay','Police Academy',EB('police academy kenner')),L('lbc','Leboncoin','Police Academy',LBC('police academy kenner')),L('eb','eBay','Karate Kid',EB('karate kid remco')),L('eb','eBay','Kommandos',EB('karate kommandos')),L('eb','eBay','Rambo',EB('rambo coleco')),L('eb','eBay','V LJN',EB('LJN visitor')),L('eb','eBay','Crack Ups',EB('crack ups hot wheels')),L('lbc','Leboncoin','Crack Ups',LBC('crack ups'))]},
+ {k:'chevelle',name:'Chevelle 1970',title:'Chevelle 1970',word:'SS 396',hue:40,sub:'Originaux papier : catalogue concessionnaire 16 pages et pubs magazine SS 396.',
+  src:d=>[...(d.chevelle||[]),...(d.jouets||[]).filter(x=>x.c==='Chevelle 1970')],cat:x=>/^pub/i.test(x.t)?'Pubs':/^catalogue/i.test(x.t)?'Catalogue':'Autres',
+  live:[L('eb','eBay','Catalogue 1970',EB('1970 chevelle brochure')),L('eb','eBay','Pub SS 396',EB('1970 chevelle ss 396 ad')),L('lbc','Leboncoin','Chevelle 1970',LBC('chevelle 1970')),L('vin','Vinted','Chevelle',VIN('chevelle 1970'))]},
+ {k:'pins',name:"Pin's Mc Do",title:"Pin's Mc Do",word:"PIN'S",hue:48,sub:"Les pin's McDonald's qui manquent à ta collection.",
+  src:d=>d.pins||[],cat:x=>/^sûre/i.test(x.corr||'')?'Sûres':'À vérifier',
+  live:[L('eb','eBay',"pin's mc donald's",EB("pin's mc donald's")),L('lbc','Leboncoin',"pin's mac do",LBC("pin's mac do")),L('vin','Vinted',"pin's mcdonald's",VIN("pin's mcdonald's")),L('x','Delcampe',"McDonald's",'https://www.delcampe.net/fr/collections/pin-s/mcdonald-s/?order=sale_start_datetime')]},
+ {k:'bonnet',name:'Bonnet sapin',title:'Bonnet sapin',word:'NOËL',hue:140,sub:'Bonnet sapin de Noël Disneyland Paris, réf. 204032016082.',
+  src:d=>d.bonnet||[],cat:null,
+  live:[L('vin','Vinted','bonnet sapin',VIN('bonnet sapin disney')),L('lbc','Leboncoin','bonnet sapin',LBC('bonnet sapin disney')),L('eb','eBay','Christmas tree beanie',EB('disneyland paris christmas tree beanie'))]},
+ {k:'garages',name:'Garages Aix',title:'Garages · Aix',word:'BOX',hue:210,sub:"Garages, box et places à Aix et alentours, jusqu'à 35 000 € l'unité.",
+  src:d=>d.garages||[],cat:x=>x.lot?'Lots':x.down?'Baisses de prix':/box/i.test(x.t)?'Box':/place|parking/i.test(x.t)?'Places':'Garages',
+  live:[L('lbc','Leboncoin','garage Aix',LBC('garage box aix en provence')),L('x','Zimo','Aix','https://www.zimo.fr/annonces/immobilier/vente/stationnement/aix-en-provence-13100'),L('x','MonsieurParking','Aix','https://www.monsieurparking.com/recherche/aix-en-provence/vente.html')]},
+ {k:'ratatouille',name:'Vinyle Ratatouille',title:'Ratatouille',word:'VINYL',hue:330,sub:'Double vinyle de Michael Giacchino (Mondo MOND-117), toutes éditions.',
+  src:d=>d.ratatouille||[],cat:null,
+  live:[L('eb','eBay','Ratatouille vinyl',EB('ratatouille vinyl giacchino')),L('lbc','Leboncoin','vinyle Ratatouille',LBC('vinyle ratatouille')),L('vin','Vinted','vinyle Ratatouille',VIN('vinyle ratatouille'))]}
+];
+const S={get(k,d){try{const v=localStorage.getItem('vfh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vfh_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+let favs=S.get('favs',{}),opened=new Set(S.get('opened',[]));
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+let data=S.get('data',null),cur=S.get('tab','jouets'),seen=S.get('seen',null),sort='d';
+if(cur!=='favs'&&!TABS.some(t=>t.k===cur))cur='jouets';
+const newSet=new Set();
+const dkey=d=>{const m=/^(\d\d)\/(\d\d)/.exec(d||'');if(!m)return 0;const mo=+m[2];return (mo>=7?2026:2027)*10000+mo*100+ +m[1]};
+const price=p=>p==null?'Prix ?':new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:p>=100?0:2}).format(p);
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+function bg(t,x){const c=t.cat?t.cat(x):t.title;const h=(t.hue+(hash(c)%5)*22)%360,v=hash(x.u)%40;
+  return 'background:linear-gradient(160deg,hsl('+h+' 32% '+(30+v/5)+'%) 0%,hsl('+((h+20)%360)+' 26% 17%) 60%,hsl('+h+' 20% 9%) 100%)'}
+function tags(x){const a=[];
+  if(newSet.has(x.u))a.push('<span class="tag r">NOUVEAU</span>');
+  if(x.star)a.push('<span class="tag r">⭐ PRIORITAIRE</span>');
+  if(x.down)a.push('<span class="tag ok">BAISSE</span>');
+  if(x.lot)a.push('<span class="tag">LOT DE '+esc(x.lot)+'</span>');
+  if(opened.has(x.u))a.push('<span class="tag seen">DÉJÀ VUE</span>');
+  if(x.corr)a.push('<span class="tag '+(/^sûre/i.test(x.corr)?'ok':'wa')+'">'+(/^sûre/i.test(x.corr)?'SÛRE':'À VÉRIFIER')+'</span>');
+  return a.join('')}
+function where(x){return [x.ref?'N° '+x.ref+(x.lieu?' · '+x.lieu:''):'',x.w,x.surf,x.d?'vue le '+x.d:''].filter(Boolean).join(' · ')}
+function card(t,x){const c=t.cat?t.cat(x):t.title,f=!!favs[x.u];
+  return '<div class="card'+(opened.has(x.u)?' vu':'')+(x.img?' has':'')+'" style="'+bg(t,x)+'"><a class="hit" href="'+esc(x.u)+'" target="_blank" rel="noopener" data-open="'+esc(x.u)+'" aria-label="'+esc(x.t)+'" title="'+esc(x.t+(x.corr?' — '+x.corr:''))+'"></a><button class="fav" data-fav="'+esc(x.u)+'" data-k="'+t.k+'" aria-pressed="'+f+'" aria-label="'+(f?'Retirer des favoris':'Ajouter aux favoris')+'">'+HEART+'</button>'+(x.img?'<img class="ph" src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()"><span class="shade"></span>':'')+'<span class="cat">'+esc(t.k==='pins'&&x.ref?'N° '+x.ref:c)+'</span><span class="mono">'+esc(String(c).trim()[0]||'')+'</span><span class="tags">'+tags(x)+'</span><span class="t">'+esc(x.t)+'</span><span class="p">'+price(x.p)+'</span><span class="w">'+esc(where(x))+'</span></div>'}
+function topCard(t,x,i){return '<div class="card'+(opened.has(x.u)?' vu':'')+'"><a class="hit" href="'+esc(x.u)+'" target="_blank" rel="noopener" data-open="'+esc(x.u)+'" aria-label="'+esc(x.t)+'"></a><span class="num">'+(i+1)+'</span><span class="inner" style="'+bg(t,x)+'">'+(x.img?'<img class="ph" src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="shade" style="position:absolute;inset:0;background:linear-gradient(#0000 40%,#000d)"></span>':'')+'<span class="t">'+esc(x.t)+'</span><span class="p">'+price(x.p)+'</span><span class="w">'+esc([opened.has(x.u)?'Déjà vue':'',x.w||x.lieu||''].filter(Boolean).join(' · '))+'</span></span></div>'}
+function row(title,small,inner,cls){return '<section class="row'+(cls?' '+cls:'')+'"><h3 class="pad">'+esc(title)+(small?'<small>'+esc(small)+'</small>':'')+'</h3><div class="rail"><button class="arr l" aria-label="Précédent">‹</button><div class="track" tabindex="0">'+inner+'</div><button class="arr r" aria-label="Suivant">›</button></div></section>'}
+const byDate=a=>a.map((x,i)=>[x,i]).sort((p,q)=>(dkey(q[0].d)-dkey(p[0].d))||(p[1]-q[1])).map(p=>p[0]);
+function markNew(){const all=TABS.flatMap(t=>t.src(data).map(x=>x.u));
+  if(seen===null){seen=all;S.set('seen',seen);return}
+  const s=new Set(seen);all.forEach(u=>{if(!s.has(u))newSet.add(u)});seen=[...new Set([...seen,...all])];S.set('seen',seen)}
+const FAVTAB={k:'favs',name:'♥ Mes favoris',title:'Mes favoris',word:'♥',hue:350,sub:'Les annonces que tu as mises de côté.',src:()=>Object.values(favs).map(f=>f.x),cat:null,live:[]};
+const tabOf=k=>k==='favs'?FAVTAB:TABS.find(x=>x.k===k);
+function tabs(){$('tabs').innerHTML=[...TABS,FAVTAB].map(t=>{const n=t.k==='favs'?Object.keys(favs).length:t.src(data).filter(x=>newSet.has(x.u)).length;
+  return '<button role="tab" data-t="'+t.k+'" aria-selected="'+(t.k===cur)+'">'+esc(t.name)+(n?'<span class="n">'+n+'</span>':'')+'</button>'}).join('')}
+function hero(t,items){
+  const f=items.find(x=>newSet.has(x.u)&&x.star)||items.find(x=>newSet.has(x.u))||items.find(x=>x.star)||items[0];
+  $('art').style.background='radial-gradient(90% 90% at 85% 20%,hsl('+t.hue+' 35% 30%) 0%,hsl('+((t.hue+25)%360)+' 25% 14%) 45%,#0a0a0c 80%)';
+  $('bigword').textContent=t.word;
+  if(f&&f.img){const im=new Image(),u=f.img;im.referrerPolicy='no-referrer';im.onload=()=>{if($('go').dataset.open===f.u){$('art').style.background='url("'+encodeURI(u).replace(/"/g,'%22')+'") 75% 30%/cover no-repeat,#0a0a0c';$('bigword').textContent=''}};im.src=u}
+  $('tt').textContent=t.title;
+  const pass=(data.passages||{})[t.k];
+  $('kick').innerHTML='<b>'+items.length+' ANNONCE'+(items.length>1?'S':'')+'</b><span>'+(pass?'DERNIER PASSAGE '+esc(pass):'VEILLE 7H45 · 20H30')+'</span>';
+  if(f){$('feat').textContent=(f.star?'⭐ ':'')+f.t+' — '+price(f.p);$('sub').textContent=[where(f),f.corr].filter(Boolean).join(' · ');$('go').href=f.u;$('go').dataset.open=f.u;$('go').style.display='';const hf=$('hfav');hf.style.display='';hf.dataset.fav=f.u;hf.dataset.k=t.k;hf.setAttribute('aria-pressed',!!favs[f.u]);hf.lastChild.textContent=favs[f.u]?'Dans mes favoris':'Favori'}
+  else{$('feat').textContent="Rien de retenu pour l'instant";$('sub').textContent=t.sub+' Les premières annonces arriveront après le prochain passage.';$('go').style.display='none';$('hfav').style.display='none'}
+}
+function view(){
+  const t=tabOf(cur),items=byDate(t.src(data));
+  hero(t,items);
+  const q=$('q').value.trim().toLowerCase();let h='';
+  if(q){const res=TABS.flatMap(tb=>tb.src(data).filter(x=>[x.t,x.w,x.lieu,x.ref,x.c,x.corr].join(' ').toLowerCase().includes(q)).map(x=>card(tb,x)));
+    $('main').innerHTML='<section class="row pad"><h3>Résultats pour « '+esc(q)+' »<small>'+res.length+' dans toutes les recherches</small></h3>'+(res.length?'<div class="grid">'+res.join('')+'</div>':'<p class="empty">Aucune annonce ne correspond.</p>')+'</section>';return}
+  if(t.k==='favs'){const l=Object.values(favs).sort((a,b)=>b.at-a.at);
+    $('main').innerHTML='<section class="row pad"><h3>Mes favoris<small>'+l.length+'</small></h3>'+(l.length?'<div class="grid">'+l.map(f=>card(tabOf(f.k)||FAVTAB,f.x)).join('')+'</div>':'<p class="empty">Touche le cœur sur une affiche pour la garder ici.</p>')+'</section>';return}
+  const fv=items.filter(x=>favs[x.u]);
+  const nw=items.filter(x=>newSet.has(x.u));
+  if(nw.length)h+=row('Nouveautés',nw.length+' depuis ta dernière visite',nw.map(x=>card(t,x)).join(''));
+  if(fv.length)h+=row('♥ Mes favoris','',fv.map(x=>card(t,x)).join(''));
+  const st=items.filter(x=>x.star);if(st.length)h+=row('⭐ Prioritaires','',st.map(x=>card(t,x)).join(''));
+  if(items.length)h+=row('Ajoutées récemment','',items.slice(0,20).map(x=>card(t,x)).join(''));
+  const cheap=items.filter(x=>x.p!=null).sort((a,b)=>a.p-b.p).slice(0,10);
+  if(cheap.length>=3)h+=row('Top 10 des moins chères','',cheap.map((x,i)=>topCard(t,x,i)).join(''),'top');
+  if(t.cat){[...new Set(items.map(t.cat))].forEach(c=>{const l=items.filter(x=>t.cat(x)===c);h+=row(c,l.length+' annonce'+(l.length>1?'s':''),l.map(x=>card(t,x)).join(''))})}
+  h+='<div id="direct">'+row('Chercher en direct','les plus récentes sur chaque site',t.live.map(l=>'<a class="live '+l.c+'" href="'+esc(l.u)+'" target="_blank" rel="noopener"><span class="s">'+esc(l.s)+'</span><span>'+esc(l.l)+' ↗</span></a>').join(''))+'</div>';
+  if(items.length){const l=[...items];if(sort==='pa')l.sort((a,b)=>(a.p??1e12)-(b.p??1e12));if(sort==='pd')l.sort((a,b)=>(b.p??-1)-(a.p??-1));
+    h+='<section class="row pad"><div class="bar"><h3>Toutes les annonces<small>'+items.length+'</small></h3><select id="sort" aria-label="Trier"><option value="d">Plus récentes</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option></select></div><div class="grid">'+l.map(x=>card(t,x)).join('')+'</div></section>'}
+  else h+='<p class="pad empty">'+esc(t.sub)+" Pas encore d'annonce retenue : utilise « Chercher en direct » en attendant.</p>";
+  $('main').innerHTML=h;
+  const so=$('sort');if(so){so.value=sort;so.onchange=()=>{sort=so.value;view();const g=document.querySelector('.bar');if(g)g.scrollIntoView({block:'start'})}}
+}
+function render(){tabs();view()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cur=b.dataset.t;S.set('tab',cur);render();scrollTo({top:0})});
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-fav]');
+  if(fb){e.preventDefault();const u=fb.dataset.fav;
+    if(favs[u])delete favs[u];else{const t=tabOf(fb.dataset.k);const x=(t&&t.src(data).find(y=>y.u===u))||Object.values(favs).find(f=>f.x.u===u)?.x;if(x)favs[u]={k:fb.dataset.k,x,at:Date.now()}}
+    S.set('favs',favs);const y=scrollY;render();scrollTo({top:y});return}
+  const o=e.target.closest('[data-open]');
+  if(o&&!opened.has(o.dataset.open)){opened.add(o.dataset.open);S.set('opened',[...opened]);setTimeout(()=>{const y=scrollY;view();scrollTo({top:y})},300)}
+});
+$('main').addEventListener('click',e=>{const a=e.target.closest('.arr');if(!a)return;const tr=a.parentElement.querySelector('.track');tr.scrollBy({left:(a.classList.contains('l')?-1:1)*tr.clientWidth*.85,behavior:'smooth'})});
+$('main').addEventListener('keydown',e=>{const tr=e.target.closest('.track');if(!tr||!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();tr.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*tr.clientWidth*.85,behavior:'smooth'})});
+$('q').addEventListener('input',view);
+addEventListener('scroll',()=>$('hd').classList.toggle('solid',scrollY>40),{passive:true});
+function start(){markNew();render();const m=/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(data.updated||'');$('maj').textContent=m?'Dernière mise à jour : '+m[3]+'/'+m[2]+' à '+m[4]+'h'+m[5]+'.':''}
+if(data)start();
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const same=data&&data.updated===d.updated;data=d;S.set('data',d);if(!same)start()})
+ .catch(()=>{if(!data)$('main').innerHTML='<p class="pad empty">Impossible de charger les annonces. Réessaie dans un instant.</p>'});
+}
+</script>
+</body>
+</html>

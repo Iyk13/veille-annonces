@@ -14,6 +14,7 @@ Champs par veille (d = date "JJ/MM", p = prix en euros, nombre ou null, u = lien
   chevelle : d, t ("Catalogue ..." ou "Pub N ..." + pays et port), p, w ("eBay", "Vinted" ou ville Leboncoin), u, star (true si meilleure offre)
              -> rangées dans la liste « jouets » avec la catégorie "Chevelle 1970" (onglet à part dans l'appli HTML)
   ratatouille : d, t (édition, état, port), p, w ("eBay", "Vinted" ou ville Leboncoin), u, corr ("sûre" ou "à vérifier"), star (true si sous le prix repère)
+Champ facultatif pour toutes les veilles : img (adresse de la photo principale de l'annonce, https://...), affichée par la page Recherche.
 Une annonce dont le lien existe déjà est remplacée (baisse de prix) et remontée en tête.
 """
 import json, sys, datetime, zoneinfo
