@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-31 20:41",
+ "updated": "2027-01-01 08:16",
  "passages": {
   "jouets": "24/12 6h50",
-  "pins": "31/12 18h",
-  "bonnet": "31/12 19h30",
-  "garages": "31/12 20h",
-  "chevelle": "31/12 19h10"
+  "pins": "01/01 8h15",
+  "bonnet": "01/01 7h45",
+  "garages": "01/01 7h30",
+  "chevelle": "01/01 7h45"
  },
  "jouets": [
   {
@@ -1100,6 +1100,24 @@
   }
  ],
  "pins": [
+  {
+   "d": "01/01",
+   "ref": "711",
+   "lieu": "Marseille (galion)",
+   "t": "Pin’s McDonald’s Marseille +",
+   "p": 4.9,
+   "u": "https://www.vinted.fr/items/11060008142-pins-mcdonalds-marseille",
+   "corr": "à vérifier (galion en couleurs, la fiche est dorée ; même titre et prix que l'annonce eBay du 15/12, sans doute le même vendeur)"
+  },
+  {
+   "d": "01/01",
+   "ref": "535",
+   "lieu": "Argenteuil (clown)",
+   "t": "Pin's Restaurant Fast-Food McDonald's Argenteuil Val d'Oise Rare Collector",
+   "p": 6.1,
+   "u": "https://www.vinted.fr/items/9983017033-pins-restaurant-fast-food-mcdonalds-argenteuil-val-doise-rare-collector",
+   "corr": "à vérifier (même dessin, clown + panneau « Argenteuil », mais version en couleurs ; la fiche est la version dorée)"
+  },
   {
    "d": "31/12",
    "ref": "708",
